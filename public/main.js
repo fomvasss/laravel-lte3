@@ -583,7 +583,8 @@ $(function () {
                 urlSave = $this.data('url-save'),
                 urlSuggest = $this.data('url-suggest'),
                 urlTags = $this.data('url-tags'),
-                placeholder = $this.attr('placeholder') || '',
+                // без placeholder — текст порожньої опції («Авто», «будь-яка»): інакше Select2 вважає її плейсхолдером і показує порожнє поле
+                placeholder = $this.attr('placeholder') || $this.find('option[value=""]').first().text() || '',
                 allowClear = $this.attr('allowClear') || false,
                 closeOnSelect = $this.data('close-on-select') || true;
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.128.3 - 2026-12-02
+
+### Fixed
+- `select2` shows the text of an empty option (`['' => 'Any'] + $options`) when it is selected. Select2 treated the empty option as a placeholder and, without a `placeholder` attribute, rendered an empty box. Now the empty option text is used as the placeholder; an explicit `placeholder` attribute still takes precedence.
+
 ## 1.128.2 - 2026-11-26
 
 ### Fixed
