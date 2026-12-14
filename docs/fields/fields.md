@@ -48,6 +48,7 @@ A working page is `lte3::examples.fields` (route `lte3.fields`, `/lte3/fields` w
 | `options` | Options of `select` / `multiselect`, in any format of [select2](select2.md#options) |
 | `url` | `select` / `multiselect`: options are loaded from this URL, see [AJAX search](select2.md#ajax-search) |
 | `depends_on` | With `url`: the options depend on this sibling field, see [Dependent select](select2.md#dependent-select) |
+| `show_if` | Show the field only when sibling fields have the given values, see [Conditional fields](#conditional-fields) |
 | `fields`, `min`, `max`, `add_label`, `empty_label` | `list` only, see [Lists](#lists) |
 
 Other keys are passed to the component as attrs (`class_wrap`, `rows`, `prepend`, ...).
@@ -78,6 +79,20 @@ With `url` the options come by AJAX, so pass the labels of the current values in
 - No `weight` input is added (`data-mb-weight="false"`): the order of the rows is the order of the array.
 - A list inside a list is supported; a third level throws `InvalidArgumentException`, as mb-blocks supports two levels.
 - `add_label`, `empty_label` — the button text and the placeholder of an empty list.
+
+## Conditional fields
+
+`show_if` shows a field only when sibling fields of the same level have the given values: `['source' => 'fixed']`, or a list for any of them, `['source' => ['fixed', 'both']]`. With several keys all conditions must match. In a list the sibling is the field of the same row, as with `depends_on`.
+
+```php
+['name' => 'source', 'type' => 'select', 'label' => 'Source', 'options' => ['ai' => 'AI', 'fixed' => 'Fixed value'], 'required' => true],
+['name' => 'value', 'type' => 'text', 'label' => 'Value', 'show_if' => ['source' => 'fixed']],
+['name' => 'hint', 'type' => 'text', 'label' => 'Hint for AI', 'show_if' => ['source' => 'ai']],
+```
+
+- The field is wrapped in `<div class="f-show-if" data-show-if="...">` and toggled on every change in the form.
+- A hidden field is disabled, so it is not submitted. Treat a missing value of a hidden field as empty on the server, and skip `required` for it.
+- Not supported on `type: list` (throws `InvalidArgumentException`).
 
 ## Server side
 

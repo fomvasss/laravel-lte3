@@ -772,8 +772,52 @@ $(function () {
             $select.val($select.prop('multiple') ? [] : '').trigger('change');
         }
 
-        $select.prop('disabled', fieldValue($parent) === '');
+        $select.prop('disabled', fieldValue($parent) === '' || $select.closest('.f-show-if-hidden').length > 0);
     }
+
+    // Lte3::fields, show_if — поле видно, коли сусідні поля того самого рівня мають одне з указаних значень
+    // ({"source": "fixed"} чи {"source": ["fixed", "both"]}; кілька ключів — усі умови). Приховане поле вимкнене й не йде в запит.
+    // Ім'я сусіда — як у depends_on: замінюється останній сегмент імені самого поля
+    function toggleShowIf($wrap) {
+        var conditions = $wrap.data('show-if') || {},
+            name = ($wrap.find('[name]').first().attr('name') || '').replace(/\[\]$/, ''),
+            $scope = $wrap.closest('form');
+
+        var visible = Object.keys(conditions).every(function (sibling) {
+            var siblingName = /\]$/.test(name) ? name.replace(/\[[^\[\]]*\]$/, '[' + sibling + ']') : sibling,
+                $sibling = ($scope.length ? $scope : $(document)).find('[name="' + siblingName + '"], [name="' + siblingName + '[]"]').not('[type=hidden]').first(),
+                actual = $sibling.length ? fieldValue($sibling).split(',') : [''],
+                expected = [].concat(conditions[sibling]).map(String);
+
+            return actual.some(function (value) { return expected.indexOf(value) !== -1; });
+        });
+
+        $wrap.toggle(visible).toggleClass('f-show-if-hidden', !visible);
+        $wrap.find('input, select, textarea').prop('disabled', !visible);
+
+        if (visible) {
+            $wrap.find('.f-select2[data-depends-on]').each(function () {
+                toggleDependent($(this), false);
+            });
+        }
+    }
+
+    var initShowIf = function (root) {
+        scoped(root, '.f-show-if').each(function () {
+            toggleShowIf($(this));
+        });
+    };
+
+    $(document).on('change', 'select, input, textarea', function () {
+        var $scope = $(this).closest('form');
+
+        ($scope.length ? $scope : $(document)).find('.f-show-if').each(function () {
+            toggleShowIf($(this));
+        });
+    });
+
+    Lte3.register('initShowIf', initShowIf);
+    initShowIf();
 
     $(document).on('change', 'select, input, textarea', function () {
         var changed = this,

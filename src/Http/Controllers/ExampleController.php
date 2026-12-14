@@ -45,6 +45,7 @@ class ExampleController extends Controller
                 ['id' => 'retail', 'status_id' => 'retail_new', 'hint' => 'Private customers'],
             ],
             'default_pipeline_id' => 'retail',
+            'source' => 'ai',
         ];
 
         if ($request->isMethod('post')) {
@@ -57,6 +58,9 @@ class ExampleController extends Controller
                 'settings.default_pipeline_id' => ['required', 'string'],
                 'settings.tags' => ['nullable', 'array'],
                 'settings.notify' => ['nullable', 'boolean'],
+                'settings.source' => ['required', 'in:ai,fixed'],
+                'settings.value' => ['required_if:settings.source,fixed', 'nullable', 'string'],
+                'settings.hint' => ['nullable', 'string'],
             ])['settings'];
 
             \Session::flash('success', 'Submitted: ' . json_encode($values, JSON_UNESCAPED_UNICODE));
@@ -76,6 +80,9 @@ class ExampleController extends Controller
                 ['name' => 'default_pipeline_id', 'type' => 'select', 'label' => 'Default pipeline', 'options' => $pipelines, 'required' => true],
                 ['name' => 'tags', 'type' => 'multiselect', 'label' => 'Tags', 'options' => ['new' => 'New', 'vip' => 'VIP', 'wholesale' => 'Wholesale']],
                 ['name' => 'notify', 'type' => 'checkbox', 'label' => 'Notify on new items'],
+                ['name' => 'source', 'type' => 'select', 'label' => 'Source', 'options' => ['ai' => 'AI', 'fixed' => 'Fixed value'], 'required' => true],
+                ['name' => 'value', 'type' => 'text', 'label' => 'Value', 'show_if' => ['source' => 'fixed']],
+                ['name' => 'hint', 'type' => 'text', 'label' => 'Hint for AI', 'show_if' => ['source' => 'ai']],
             ],
         ]);
     }

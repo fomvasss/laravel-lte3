@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.129.0 - 2026-12-14
+
+### Added
+- `Lte3::fields`: `show_if` — a field is shown only when sibling fields have the given values (`['source' => 'fixed']`, a list for any of them, several keys for all). A hidden field is disabled and not submitted. In lists the sibling is the field of the same row, as with `depends_on`. Example on `/lte3/fields`.
+
 ## 1.128.3 - 2026-12-02
 
 ### Fixed

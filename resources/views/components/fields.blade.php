@@ -1,13 +1,13 @@
 @php
     /*
      * Форма з опису полів: Lte3::fields($fields, $values, ['prefix' => 'settings']).
-     * Поле: name, type, label, help, placeholder, required, default, options, url, depends_on; для type=list — fields, min, max.
+     * Поле: name, type, label, help, placeholder, required, default, options, url, depends_on, show_if; для type=list — fields, min, max.
      * Решта ключів опису йде в атрибути компонента як є (class_wrap, rows, ...).
      */
     $prefix = (string) ($attrs['prefix'] ?? '');
     $depth = (int) ($attrs['depth'] ?? 0);
     $values = is_array($values ?? null) ? $values : [];
-    $ownKeys = ['name', 'type', 'fields', 'url', 'depends_on', 'default', 'options', 'min', 'max', 'add_label', 'empty_label'];
+    $ownKeys = ['name', 'type', 'fields', 'url', 'depends_on', 'show_if', 'default', 'options', 'min', 'max', 'add_label', 'empty_label'];
 @endphp
 @foreach($fields ?? [] as $field)
     @php
@@ -16,7 +16,11 @@
         $dot = lte3_dot_name($name);
         $value = array_key_exists($field['name'], $values) ? $values[$field['name']] : ($field['default'] ?? null);
         $params = \Illuminate\Support\Arr::except($field, $ownKeys);
+        if (isset($field['show_if']) && $type === 'list') {
+            throw new \InvalidArgumentException("Lte3::fields: show_if is not supported on list '{$field['name']}'");
+        }
     @endphp
+    @isset($field['show_if'])<div class="f-show-if" data-show-if="{{ json_encode($field['show_if']) }}">@endisset
 
     @if($type === 'list')
         @include('lte3::components.fields-list', compact('field', 'name', 'dot', 'value', 'depth'))
@@ -51,4 +55,5 @@
         @endphp
         {!! Lte3::{$type}($name, $value, $params) !!}
     @endif
+    @isset($field['show_if'])</div>@endisset
 @endforeach
