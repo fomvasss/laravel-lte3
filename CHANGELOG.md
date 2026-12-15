@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.129.1 - 2026-12-15
+
+### Fixed
+- `Lte3::fields`: `show_if` on a `checkbox` sibling (`['enabled' => true]`) works. The condition was compared with the checkbox value (`"1"`), so `true` / `false` never matched and the field stayed hidden.
+
 ## 1.129.0 - 2026-12-14
 
 ### Added

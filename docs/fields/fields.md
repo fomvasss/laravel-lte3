@@ -82,7 +82,7 @@ With `url` the options come by AJAX, so pass the labels of the current values in
 
 ## Conditional fields
 
-`show_if` shows a field only when sibling fields of the same level have the given values: `['source' => 'fixed']`, or a list for any of them, `['source' => ['fixed', 'both']]`. With several keys all conditions must match. In a list the sibling is the field of the same row, as with `depends_on`.
+`show_if` shows a field only when sibling fields of the same level have the given values: `['source' => 'fixed']`, or a list for any of them, `['source' => ['fixed', 'both']]`. With several keys all conditions must match. For a `checkbox` sibling the condition is `true` / `false` (checked or not). In a list the sibling is the field of the same row, as with `depends_on`.
 
 ```php
 ['name' => 'source', 'type' => 'select', 'label' => 'Source', 'options' => ['ai' => 'AI', 'fixed' => 'Fixed value'], 'required' => true],

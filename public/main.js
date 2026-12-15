@@ -786,7 +786,8 @@ $(function () {
         var visible = Object.keys(conditions).every(function (sibling) {
             var siblingName = /\]$/.test(name) ? name.replace(/\[[^\[\]]*\]$/, '[' + sibling + ']') : sibling,
                 $sibling = ($scope.length ? $scope : $(document)).find('[name="' + siblingName + '"], [name="' + siblingName + '[]"]').not('[type=hidden]').first(),
-                actual = $sibling.length ? fieldValue($sibling).split(',') : [''],
+                // перемикач: умова true / false — увімкнений чи ні, а не його value ("1")
+                actual = $sibling.is(':checkbox') ? [$sibling.is(':checked') ? 'true' : 'false'] : ($sibling.length ? fieldValue($sibling).split(',') : ['']),
                 expected = [].concat(conditions[sibling]).map(String);
 
             return actual.some(function (value) { return expected.indexOf(value) !== -1; });
