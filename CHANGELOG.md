@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Docs
+- `/lte3/mb-blocks`: inline list example — one field per row with drag icon and delete button in a single `input-group`, no item header. `.mb-empty` is rendered only for an empty list (`@forelse … @empty`): `mb-blocks.js` does not hide an existing one.
+
 ## 1.129.1 - 2026-12-15
 
 ### Fixed

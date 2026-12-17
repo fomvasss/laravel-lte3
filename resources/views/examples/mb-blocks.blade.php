@@ -290,6 +290,63 @@
 
 
         {{-- =====================================================================
+             INLINE LIST — one field per row, no item header
+             Handle, input and delete button in one input-group; the whole row is draggable
+             (sortable-y has no handle). .mb-empty is rendered only for an empty list:
+             mb-blocks.js removes it on "add" and inserts its own after the last delete.
+             ===================================================================== --}}
+
+        <div class="card">
+            <div class="card-header"><h3 class="card-title">Inline list (one field per row)</h3></div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-wrap">
+                            <label class="d-flex justify-content-between align-items-center">
+                                <span>Features <small class="text-muted font-weight-normal">— drag to reorder</small></span>
+                                <button type="button" class="btn btn-xs btn-outline-primary mb-btn-add" title="Add"><i class="fa fa-plus"></i></button>
+                            </label>
+                            <div class="mb-items sortable-y">
+
+                                <template class="mb-template">
+                                    <div class="mb-item border-0 p-0 bg-transparent" data-mb-idx="$i">
+                                    <div class="input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text text-muted" style="cursor: move" title="Drag to reorder"><i class="fa fa-arrows-alt-v"></i></span>
+                                        </div>
+                                        <input type="text" class="form-control" name="content[list][$i][label]" value="" placeholder="Feature">
+                                        <div class="input-group-append">
+                                            <button type="button" class="btn btn-outline-danger mb-btn-delete" title="Delete"><i class="fa fa-trash"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                                </template>
+
+                                @forelse (['AI consultant', 'Auto tags', 'Chat summaries'] as $i => $label)
+                                    <div class="mb-item border-0 p-0 bg-transparent" data-mb-idx="{{ $i }}">
+                                    <div class="input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text text-muted" style="cursor: move" title="Drag to reorder"><i class="fa fa-arrows-alt-v"></i></span>
+                                        </div>
+                                        <input type="text" class="form-control" name="content[list][{{ $i }}][label]" value="{{ $label }}" placeholder="Feature">
+                                        <div class="input-group-append">
+                                            <button type="button" class="btn btn-outline-danger mb-btn-delete" title="Delete"><i class="fa fa-trash"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                                @empty
+                                    <p class="mb-empty text-muted small">No items added</p>
+                                @endforelse
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        {{-- =====================================================================
              NESTED MULTIBLOCK (2 levels)
              Outer level: $i  — sections
              Inner level: $j  — points inside section (data-mb-placeholder="$j")
